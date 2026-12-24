@@ -205,6 +205,19 @@ def test_a_whole_mix_by_keyboard(app):
     assert app.page == "Main menu"
 
 
+def test_the_mix_is_heard_to_be_a_mix(app):
+    firsts = set()
+    for _ in range(25):
+        app.actions()["Arcade mix"]()
+        assert app.spoken[-1].startswith(
+            "Arcade mix. All four kinds of puzzles, in mixed order. Puzzle "
+            "1 of 6. ")
+        kinds = [turn.kind for turn in app.game.turns]
+        assert sorted(kinds) == sorted(main.MIX) and kinds[0] != LADDER
+        firsts.add(kinds[0])
+    assert firsts == {SCRAMBLE, ECHO, TARGET}
+
+
 def test_players_take_turns(app):
     begin(app, SCRAMBLE, players=2)
     solve(app)

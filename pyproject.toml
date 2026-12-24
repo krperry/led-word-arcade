@@ -1,6 +1,6 @@
 [project]
 name = "led-word-arcade"
-version = "1.0.0"
+version = "1.0.1"
 description = "Accessible LED word and memory puzzles for blind and sighted players"
 license = "MIT"
 requires-python = ">=3.10"

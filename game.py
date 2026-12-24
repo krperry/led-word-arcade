@@ -49,6 +49,7 @@ class Rules:
     players: int = 1
     minutes: int = 0                     # for each player; 0: no clock
     digits: bool = False                 # the echo uses digits
+    mixed: bool = False                  # the kinds come in any order
 
 
 @dataclass
@@ -306,8 +307,13 @@ class Game(Engine):
         self.used: set[str] = set()
         self.players = [Player(clock=rules.minutes * 60.0)
                         for _ in range(rules.players)]
+        kinds = list(rules.kinds)
+        if rules.mixed:                  # a mix must not seem to be ladders
+            self.dice.shuffle(kinds)
+            while kinds[0] == LADDER:
+                self.dice.shuffle(kinds)
         # Everybody does a puzzle of a kind before the next kind comes.
-        self.turns = [Turn(player, kind) for kind in rules.kinds
+        self.turns = [Turn(player, kind) for kind in kinds
                       for player in range(rules.players)]
         for turn in self.turns:
             turn.puzzle = self.make(turn.kind)

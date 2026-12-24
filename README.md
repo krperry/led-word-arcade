@@ -79,8 +79,9 @@ a row without a hint or a wrong answer, you make a combo: 2 more points, then
 
 ## Kinds of rounds
 
-- **Arcade mix:** a ladder, three scrambles, an echo and target words. High
-  scores are kept for one player without the timer.
+- **Arcade mix:** a ladder, three scrambles, an echo and target words, in a
+  new order each time. It never starts with the ladder. High scores are kept
+  for one player without the timer.
 - **One kind:** three ladders, six scrambles, one echo, or one set of target
   words.
 - **Daily mix:** chosen by the date on this computer. It is the same for

@@ -62,6 +62,8 @@ GUIDE = [
     "add an S or an E.",
 ]
 
+MIXED = "All four kinds of puzzles, in mixed order."
+
 
 def spelled(text):
     """Letters one by one, so that speech does not try to say a word."""
@@ -74,7 +76,7 @@ def phonetic(text):
 
 class App(Shell):
     NAME = "LED Word Arcade"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "echo": "Echo volume",
         "clock": "Clock volume", "arcade": "Answer volume",
@@ -137,29 +139,30 @@ class App(Shell):
     def actions(self):
         c = self.chosen
 
-        def rules(*kinds):
+        def rules(*kinds, mixed=False):
             minutes = c["Timer"].split()[0]
             return Rules(kinds, c["Level"], int(c["Players"]),
                          0 if minutes == "off" else int(minutes),
-                         c["Echo uses"] == "digits")
+                         c["Echo uses"] == "digits", mixed)
 
         def practice(kind, words):
             count = {ECHO: 1, TARGET: 1}.get(kind, 5)
             return lambda: self.start(Rules(
                 (kind,) * count, "easy", digits=c["Echo uses"] == "digits"),
                 f"{words} ")
-        mix = rules(*MIX)
+        mix = rules(*MIX, mixed=True)
         alone = mix.players == 1 and not mix.minutes
         today = datetime.date.today()
         return {
             "Arcade mix": lambda: self.start(
-                mix, "Arcade mix. ", f"mix {mix.level}" if alone else ""),
+                mix, f"Arcade mix. {MIXED} ",
+                f"mix {mix.level}" if alone else ""),
             LADDER: lambda: self.start(rules(*[LADDER] * 3)),
             SCRAMBLE: lambda: self.start(rules(*[SCRAMBLE] * 6)),
             ECHO: lambda: self.start(rules(ECHO), record="echo"),
             TARGET: lambda: self.start(rules(TARGET)),
             "Daily mix": lambda: self.start(
-                mix, f"Daily mix for {today:%B} {today.day}. ",
+                mix, f"Daily mix for {today:%B} {today.day}. {MIXED} ",
                 seed=today.toordinal()),
             "Practice ladders": practice(LADDER, "Practice."),
             "Practice scrambled clues": practice(SCRAMBLE, "Practice."),

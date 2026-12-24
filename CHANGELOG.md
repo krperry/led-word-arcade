@@ -3,6 +3,12 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.0.1, 24 December 2026
+
+- Arcade mix and Daily mix now bring their puzzles in mixed order, and tell
+  that they have all four kinds. They always started with a letter ladder, so
+  they seemed to have nothing else.
+
 ## 1.0.0, 24 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested
