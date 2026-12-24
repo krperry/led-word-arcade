@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Word Arcade help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Word Arcade help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#the-four-puzzles">The four puzzles</a></li>
+<li><a href="#kinds-of-rounds">Kinds of rounds</a></li>
+<li><a href="#the-timer">The timer</a></li>
+<li><a href="#words-that-count">Words that count</a></li>
+<li><a href="#your-own-words">Your own words</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Word Arcade by ear</a></li>
+</ul>
+</nav>
+<p>Word and memory puzzles in the style of the LED handhelds of the late 1970s. Climb a ladder of words, put scrambled letters in order, repeat a row of letters that grows, and find words in seven letters. You can play it entirely by ear. Sighted players get big letters made of lights. Both play the same puzzles by the same rules.</p>
+<p>Nothing hurries you, unless you turn on the timer. Up to four people can play at one computer.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-word-arcade/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Choose a puzzle, or Arcade mix, which has all four kinds.</li>
+<li>Press Enter when you are ready. The puzzle is told and shown.</li>
+<li>Type your answer. Each letter is spoken. Press Enter to hand it in.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Letters, or digits in some echoes</th><td>Type your answer</td></tr>
+<tr><th scope="row">Enter</th><td>Hand in your answer. Before and after a puzzle: go on.</td></tr>
+<tr><th scope="row">Backspace</th><td>Take the last letter away</td></tr>
+<tr><th scope="row">Space bar</th><td>Read what you have typed</td></tr>
+<tr><th scope="row">Up and Down Arrow</th><td>Go through the words that you have found</td></tr>
+<tr><th scope="row">F2, or Control+R</th><td>Repeat the puzzle</td></tr>
+<tr><th scope="row">F3, or Control+H</th><td>A hint, which costs points</td></tr>
+<tr><th scope="row">F4, or Control+M</th><td>The last message again</td></tr>
+<tr><th scope="row">F5, or Control+S</th><td>Score, combo and time</td></tr>
+<tr><th scope="row">F6, or Control+P</th><td>The letters as Alpha, Bravo, Charlie</td></tr>
+<tr><th scope="row">F8, or Control+G</th><td>Give up this puzzle and hear the answer</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
+<p>Letters always type while a puzzle is open. They are never commands. The question keys change nothing and cost nothing. While an echo is told, they wait, so that they cannot cover it.</p>
+<h2 id="the-four-puzzles">The four puzzles</h2>
+<ul><li><strong>Letter ladder:</strong> change one word into another. Each step changes one letter and makes a real word, such as cat, cot, dot, dog. Type an earlier word of your ladder to climb back to it. A solved ladder is worth 10 points, and 5 more for the shortest way. Each hint takes away 3.</li>
+<li><strong>Scrambled clue:</strong> you get mixed letters and a clue, such as "An animal". Another real word made of all the letters counts too. It is worth 10 points, less 1 for each wrong answer and 3 for each hint.</li>
+<li><strong>Echo memory:</strong> letters or digits light up, sound and are spoken, one after the other. Type them in the same order. Each time you are right you get a point for each item, and one more is added. Three misses end it. A row of 15 solves it. A hint tells the row again and costs 2 points.</li>
+<li><strong>Target words:</strong> find words in seven letters. The first letter, the one in the box, must be in every word, and each letter counts once. A word is worth its length less 2, and 5 more if it uses all seven. Finding enough words gives 5 more points. A hint costs 2 points.</li></ul>
+<p>A solved puzzle is always worth at least 1 point. If you solve two or more in a row without a hint or a wrong answer, you make a combo: 2 more points, then 4, up to 10.</p>
+<h2 id="kinds-of-rounds">Kinds of rounds</h2>
+<ul><li><strong>Arcade mix:</strong> a ladder, three scrambles, an echo and target words. High scores are kept for one player without the timer.</li>
+<li><strong>One kind:</strong> three ladders, six scrambles, one echo, or one set of target words.</li>
+<li><strong>Daily mix:</strong> chosen by the date on this computer. It is the same for everyone with the same options and the same word lists. It needs no network.</li>
+<li><strong>Round options:</strong> the level, one to four players, the timer, and letters or digits for the echo.</li>
+<li><strong>Practice:</strong> easy puzzles of one kind, never timed.</li></ul>
+<table><thead><tr><th scope="col">Level</th><th scope="col">Ladder</th><th scope="col">Scramble</th><th scope="col">Echo starts with</th><th scope="col">Target words</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>3 letters, 2 or 3 steps</td><td>4 or 5 letters</td><td>3</td><td>5 words</td></tr>
+<tr><th scope="row">Standard</th><td>4 letters, 3 or 4 steps</td><td>5 to 7 letters</td><td>4</td><td>8 words</td></tr>
+<tr><th scope="row">Hard</th><td>4 letters, 5 to 7 steps</td><td>6 to 8 letters</td><td>5, and faster</td><td>10 words of 4 letters or more</td></tr></tbody></table>
+<p>With more players, everyone gets a puzzle of a kind before the next kind comes. The puzzles are different, so listening to the others does not help.</p>
+<h2 id="the-timer">The timer</h2>
+<p>The timer is off at first. You can give each player 3, 5 or 10 minutes for the whole round. It runs only while a puzzle is open. It waits up to 15 seconds after a puzzle or a hint is told, or until you type, so that hearing the letters takes nobody's time. It stops in menus and while an echo is told.</p>
+<h2 id="words-that-count">Words that count</h2>
+<p>The game uses American English. A word must be in the ENABLE word list, which is in the public domain. The game knows its words of 3 to 9 letters, about 105,000. It has no names and no words with a hyphen or an apostrophe. Capital letters and accents make no difference.</p>
+<p>The puzzles themselves use only common words, chosen for this game.</p>
+<h2 id="your-own-words">Your own words</h2>
+<p>Make a text file named <code>words.txt</code> in the folder <code>%APPDATA%\LED Word Arcade</code>, and start the game again. Put words on a line, and they count from then on. Put a clue and a colon before them, and they also come up in Scrambled clue:</p>
+<pre><code>blorple zyzzx
+A city: Boston Tucson Denver</code></pre>
+<p>Words may have 3 to 12 letters. A line that starts with # is skipped.</p>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Word Arcade</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. All sounds come from the middle, so one ear or one speaker is enough.</li>
+<li>Say each typed letter: turn it off if your screen reader speaks keys itself.</li>
+<li>Spell with: letters, or Alpha, Bravo, Charlie, everywhere.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Word Arcade by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Practice scrambled clues.</li>
+<li>Press Enter. You hear a clue and the letters. Press F2 as often as you like.</li>
+<li>Press F6 if a letter was not clear.</li>
+<li>Type a word and press Enter. If it is wrong, just type another.</li>
+<li>Then try Practice the echo. Wait for the two rising notes, then type.</li></ol>
+<h3 id="words-are-always-words">Words are always words</h3>
+<p>A puzzle, a letter or an answer is never only a sound. It is spoken and it is on the screen. Sounds tell how things went: a letter was typed, an answer was right, a puzzle is over.</p>
+<p>In the echo, each letter also has its own note. It may help you to remember the row, but you do not need it.</p>
+<h3 id="hearing-letters-clearly">Hearing letters clearly</h3>
+<p>The echo uses only B, F, H, I, K, O, Q, R and X, because they sound unlike each other. In the other puzzles, press F6 for Alpha, Bravo, Charlie, or choose it for everything in Settings under Spell with.</p>
+<p>If you hear each letter twice while you type, your screen reader speaks the keys as well. Turn off Say each typed letter in Settings.</p>
+<p>The echo tells one item about every second: 1.1 seconds on easy, 0.9 on standard and 0.7 on hard. If your speech is slower than that, choose easy, or a faster voice.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th></tr></thead><tbody><tr><th scope="row">An item of the echo</th><td>A note of its own, low to high in the order B, F, H, I, K, O, Q, R, X or 1 to 9</td></tr>
+<tr><th scope="row">Your turn to repeat the echo</th><td>Two quick rising notes</td></tr>
+<tr><th scope="row">A letter is typed</th><td>A small click</td></tr>
+<tr><th scope="row">A letter is taken away</th><td>A short slide down</td></tr>
+<tr><th scope="row">Nothing happens with that key</th><td>A low thump</td></tr>
+<tr><th scope="row">A puzzle starts</th><td>Four clicks that climb</td></tr>
+<tr><th scope="row">A step on the ladder</th><td>Two soft notes up</td></tr>
+<tr><th scope="row">Back down the ladder</th><td>Two soft notes down</td></tr>
+<tr><th scope="row">Right, and there is more to do</th><td>Two bells</td></tr>
+<tr><th scope="row">You had that word before</th><td>The same soft note twice</td></tr>
+<tr><th scope="row">Not right</th><td>Two low buzzes</td></tr>
+<tr><th scope="row">A hint</th><td>Three quick bells</td></tr>
+<tr><th scope="row">The puzzle is solved</th><td>Four rising notes</td></tr>
+<tr><th scope="row">A combo</th><td>A run of bells, longer for a longer combo</td></tr>
+<tr><th scope="row">The puzzle ends without an answer</th><td>Three falling notes</td></tr>
+<tr><th scope="row">The time runs out soon</th><td>Two high bells, at 60, 30, 10, and 5 to 1 seconds</td></tr>
+<tr><th scope="row">Your time is up</th><td>A fast row of buzzes</td></tr>
+<tr><th scope="row">The round is over</th><td>Four slow rising notes</td></tr></tbody></table>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Vowels first.</strong> In a scramble, press F2 and note only the vowels. Then try where they could go.</li>
+<li><strong>Half way.</strong> In a ladder, ask which letters of the goal you can already put in.</li>
+<li><strong>Groups of three.</strong> In the echo, say the row in threes, with a small pause.</li>
+<li><strong>Ends of words.</strong> In target words, try each word again with S, E, D or R at its end.</li></ol>
+<h3 id="one-ear-or-one-speaker">One ear or one speaker</h3>
+<p>All sounds come from the middle, so mono and stereo are the same here. Nothing depends on a side.</p>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-word-arcade/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>

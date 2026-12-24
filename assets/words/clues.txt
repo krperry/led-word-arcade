@@ -1,0 +1,19 @@
+# Words for Scrambled clue, written for this game. A line is a clue, a colon
+# and words of 4 to 8 letters.
+An animal: camel goat horse zebra tiger monkey rabbit turtle donkey beaver badger otter panda sheep giraffe leopard hamster squirrel elephant kangaroo mouse moose whale walrus lizard
+A bird: eagle robin crow duck goose heron pigeon parrot falcon ostrich penguin sparrow pelican swallow turkey canary raven stork flamingo
+Something to eat: bread cheese butter pasta noodle sausage pancake biscuit omelet sandwich waffle pretzel cookie muffin cereal pizza salad honey popcorn burrito pudding
+A fruit: apple lemon melon peach grape cherry banana orange papaya apricot mango plum pear coconut avocado
+A vegetable: onion carrot potato celery radish turnip spinach cabbage pumpkin lettuce broccoli leek bean corn garlic
+Something in a kitchen: spoon kettle oven toaster fridge plate blender whisk skillet ladle freezer teapot faucet counter
+Something you wear: shirt jacket glove scarf sweater trousers sandal mitten slipper apron belt boot sock pajamas uniform necklace
+A sport or a game: tennis soccer hockey bowling chess rugby archery baseball football skiing boxing darts cricket sailing checkers
+Something in the sky: cloud rainbow planet comet moon star meteor airplane balloon rocket
+Something that moves people: train bicycle canoe truck subway tractor scooter ferry tram wagon trolley sailboat elevator airplane
+A musical instrument: guitar piano violin trumpet flute drum banjo clarinet trombone harp organ bugle fiddle bassoon
+A job: baker teacher doctor farmer plumber painter singer lawyer nurse pilot sailor butcher engineer
+In a house: window carpet chimney ceiling curtain mirror pillow blanket sofa lamp stairs kitchen closet cellar bedroom bathtub
+Weather: thunder drizzle breeze storm snow frost sunshine tornado blizzard hail
+A tool: hammer wrench ladder pliers shovel chisel drill rake sander clamp hatchet
+In nature: forest river mountain desert island valley ocean meadow volcano canyon glacier swamp beach
+A color: yellow purple green orange silver crimson white black brown scarlet violet
