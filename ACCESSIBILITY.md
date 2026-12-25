@@ -1,12 +1,23 @@
-# Playing LED Word Arcade by ear
+# Playing Brain Baffler by ear
 
 You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The eight original games
 
-1. In the main menu, open Practice, then Practice scrambled clues.
+- Every letter that shows is also spoken, with a beep for each change. If that
+  is too fast, choose more seconds under Game options.
+- F2 reads the display and F6 reads it as Alpha, Bravo, Charlie.
+- In Flash Word a change is told as the place and the new letter: "3, T". In
+  Third Degree Flash Word only the three new letters are told, from left to
+  right. F2 reads all eight, and they wait for that.
+- In Concussion you need no paper. Up and Down Arrow read your guesses.
+- To learn alone, choose one player under Game options and start with Go Hang.
+
+## The first ten minutes with the new puzzles
+
+1. In the main menu, open New puzzles, then Practice, then Practice scrambled clues.
 2. Press Enter. You hear a clue and the letters. Press F2 as often as you
    like.
 3. Press F6 if a letter was not clear.
@@ -40,6 +51,8 @@ a faster voice.
 | What it is | What you hear |
 |---|---|
 | An item of the echo | A note of its own, low to high in the order B, F, H, I, K, O, Q, R, X or 1 to 9 |
+| A letter or number changes | A short high beep |
+| The clock of Anagrams | A tick, once a second |
 | Your turn to repeat the echo | Two quick rising notes |
 | A letter is typed | A small click |
 | A letter is taken away | A short slide down |

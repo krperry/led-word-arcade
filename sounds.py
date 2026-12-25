@@ -1,4 +1,4 @@
-"""The sounds of LED Word Arcade, all made from arithmetic.
+"""The sounds of Brain Baffler, all made from arithmetic.
 
 No sound here tells what a word or a letter is. That is always in the text
 and the speech. The notes of the echo only help to remember.
@@ -31,6 +31,16 @@ def item(char: str) -> np.ndarray:
     place = ITEMS.find(char) if char in ITEMS else int(char) - 1
     tone = 330 * 2 ** (SCALE[place] / 12)
     return pulse(tone, 0.25, 0.4, 0.25 if place % 2 else 0.5, 0.02)
+
+
+def beep() -> np.ndarray:
+    """A letter changes in an original game."""
+    return pulse(1180, 0.05, 0.4, 0.5)
+
+
+def tick() -> np.ndarray:
+    """The clock of Anagrams. Each tick is a point."""
+    return mix(fall_off(noise(0.015, 0.5, 0.001, 2)), soft(1900, 0.015, 0.4))
 
 
 def your_turn() -> np.ndarray:

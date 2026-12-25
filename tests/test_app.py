@@ -1,4 +1,4 @@
-"""Keys, sounds and words of LED Word Arcade."""
+"""Keys, sounds and words of Brain Baffler."""
 import pygame
 import pytest
 from helpers import heard, make_app, run_for

@@ -1,6 +1,6 @@
-# LED Word Arcade 1.0: words made of lights
+# Brain Baffler 1.0: words made of lights
 
-LED Word Arcade is a new game in the style of the little LED handhelds of the
+Brain Baffler is a new game in the style of the little LED handhelds of the
 late 1970s. It is a free Windows game.
 
 It has four kinds of puzzles. Turn one word into another, one letter at a

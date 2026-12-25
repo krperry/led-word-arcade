@@ -15,7 +15,7 @@ if ($LASTEXITCODE) { throw "PyInstaller failed" }
 $licenses = "dist\LEDWordArcade\licenses"
 $packages = ".venv\Lib\site-packages"
 New-Item -ItemType Directory -Force $licenses | Out-Null
-Copy-Item LICENSE "$licenses\LED Word Arcade.txt"
+Copy-Item LICENSE "$licenses\Brain Baffler.txt"
 $python = uv run python -c "import sys; print(sys.base_prefix)" | Select-Object -Last 1
 Copy-Item "$python\LICENSE.txt" "$licenses\Python.txt"
 Copy-Item "$packages\pygame\docs\generated\LGPL.txt" "$licenses\pygame-ce.txt"

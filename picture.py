@@ -1,6 +1,7 @@
 """Draws letters made of lights, and the numbers."""
 import pygame
 
+from classic import (CHALLENGE, GUESS, HIDDEN, REPEAT, SECRET, VOTE, WORD)
 from game import (ECHO, LADDER, NEXT, OVER, PLAY, READY, SCRAMBLE, TARGET,
                   TELL, Game)
 from panel import BLACK, RED, WHITE, YELLOW, Panel
@@ -20,7 +21,7 @@ SHAPES = {
     "1": "00427F4000", "2": "4261514946", "3": "2141454B31",
     "4": "1814127F10", "5": "2745454539", "6": "3C4A494930",
     "7": "0171090503", "8": "3649494936", "9": "064949291E",
-    "_": "4040404040", ".": "0000600000", "?": "0201510906"}
+    "*": "14083E0814", "_": "4040404040", ".": "0000600000", "?": "0201510906"}
 
 
 class Board(Panel):
@@ -86,19 +87,21 @@ class Board(Panel):
                         f"{left // 60}:{left % 60:02d}", 26)
 
     def ladder(self, surface, game, puzzle) -> None:
-        rungs = puzzle.history[-5:]
-        self.letters(surface, puzzle.goal, (320, 230), 11, CYAN)
-        self.text(surface, "GOAL", (320, 296), 20)
-        self.text(surface, f"STEPS SO FAR: {len(puzzle.history) - 1}",
-                  (320, 480), 24)
-        self.text(surface, f"SHORTEST: {puzzle.best}", (320, 515), 20)
+        """From the start at the top left to the goal at the bottom right."""
+        rungs = [puzzle.history[0], *puzzle.history[1:][-4:]]
+        self.text(surface, "START", (320, 192), 20)
         for place, word in enumerate(rungs):
-            y = 560 - (len(rungs) - 1 - place) * 82
-            for side in (650, 990):
+            y = 245 + place * 82
+            for side in (150, 490):
                 pygame.draw.line(surface, self.TRIM, (side, y - 41),
                                  (side, y + 41), 5)
-            self.letters(surface, word, (820, y),
+            self.letters(surface, word, (320, y),
                          8 if place == len(rungs) - 1 else 6)
+        self.text(surface, f"STEPS SO FAR: {len(puzzle.history) - 1}",
+                  (860, 250), 24)
+        self.text(surface, f"SHORTEST: {puzzle.best}", (860, 290), 20)
+        self.text(surface, "GOAL", (860, 490), 20)
+        self.letters(surface, puzzle.goal, (860, 560), 11, CYAN)
 
     def scramble(self, surface, game, puzzle) -> None:
         self.text(surface, puzzle.clue, (600, 230), 32)
@@ -129,6 +132,35 @@ class Board(Panel):
             column, row = divmod(place, 5)
             self.text(surface, word.upper(),
                       (360 + column * 240, 385 + row * 40), 28, CYAN)
+
+
+    # ---- the original games ----------------------------------------------
+    def original(self, surface, game, alone: bool) -> None:
+        """Eight letters of lights, as on the handheld, and the scores."""
+        names = ("YOU", "COMPUTER") if alone else ("LEFT", "RIGHT")
+        for side, x in enumerate((160, 1040)):
+            self.window(surface, (x, 24), names[side],
+                        f"{game.scores[side]:3d}", 26)
+            if side == game.side and game.state in (
+                    SECRET, HIDDEN, GUESS, WORD, REPEAT):
+                self.light(surface, (x + (90 if side else -90), 72),
+                           "left" if side else "right", YELLOW, 10)
+        self.text(surface, game.name.upper(), (600, 170), 28, YELLOW)
+        self.letters(surface, game.display(), (600, 330), 13)
+        if game.state == CHALLENGE:      # who took the letter
+            self.letters(surface, "***", (260 + 680 * game.owner, 480), 7,
+                         CYAN)
+        elif game.state in (WORD, VOTE):
+            self.letters(surface, (game.typed + "_")[-16:], (600, 560), 8,
+                         GREEN)
+        guesses = getattr(game, "guesses", [])[-12:]
+        if guesses:
+            self.text(surface, "WRONG PLACE, GUESS, RIGHT PLACE",
+                      (430, 430), 18)
+        for place, (guess, near, right) in enumerate(guesses):
+            column, row = divmod(place, 6)
+            self.text(surface, f"{near}     {guess}     {right}",
+                      (430 + column * 340, 470 + row * 36), 28, CYAN)
 
 
 def draw_icon(big: pygame.Surface) -> None:

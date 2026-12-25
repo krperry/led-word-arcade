@@ -1,13 +1,14 @@
-# LED Word Arcade
+# Brain Baffler
 
-Word and memory puzzles in the style of the LED handhelds of the late 1970s.
-Climb a ladder of words, put scrambled letters in order, repeat a row of
-letters that grows, and find words in seven letters. You can play it entirely
-by ear. Sighted players get big letters made of lights. Both play the same
-puzzles by the same rules.
+An accessible Python version of the Brain Baffler, the word and number
+handheld that Mattel Electronics sold in 1979. It has the original's eight
+games, with the rules and points of its manual. You can play it entirely by
+ear. Sighted players get big letters made of lights. Both play the same games
+by the same rules.
 
-Nothing hurries you, unless you turn on the timer. Up to four people can play
-at one computer.
+It also has new puzzles that the original did not have. Before version 1.1.0
+this game was called LED Word Arcade and had only those. The repository still
+has that name.
 
 ## Start
 
@@ -27,13 +28,57 @@ Windows speech if there is none.
 New to the game? Open Practice, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
-## How to play
+## The eight games
 
-1. Choose a puzzle, or Arcade mix, which has all four kinds.
+They are in the main menu. One player is on the left and one is on the right.
+To play alone, choose one player under Game options. The computer then thinks
+of the words and numbers.
+
+| Game | What you do | Points |
+|---|---|---|
+| Anagrams | One player enters a word of up to 8 letters. The other unscrambles it. | Each second 1, new scramble 5, buy a letter 25, give up 100. The lowest score wins. |
+| Build-A-Word | Take the letter that shows, and build a word one letter at a time. | A letter 1. A finished word 10 for each added letter. A challenge that is won 30. |
+| Flash Word | Find a word in eight letters. One of them changes each second. A star is any letter. | 1 for each letter of the word |
+| Third Degree Flash Word | The same, but three letters change. | The same |
+| Copy That | Numbers from 1 to 4 are added to a row. Stop it, and the other player repeats it. | Right: 1. Wrong: 1 for the other side. |
+| Go Hang | Guess a secret word of up to 7 letters. Eight misses lose. | 1, or 1 for the other side |
+| Concussion 1 | Find four numbers that the computer hides. | Each guess 1. The lowest score wins. |
+| Concussion 2 | The same, but the other player hides them. | The same |
+
+A game goes on until you leave it, or until somebody has 999 points.
+
+| Key | What it does | On the original |
+|---|---|---|
+| A or Left Arrow | The left player's key | PLAYER/BONUS |
+| L or Right Arrow | The right player's key | PLAYER/BONUS |
+| Space bar | Stop, in Build-A-Word. While you type: read what is there. | STOP |
+| Enter | Store a secret, start, or go on | ENTRY and GO |
+| Backspace | Take a letter back. In Build-A-Word: another first letter. | CLEAR |
+| F2 | Read the display | |
+| F3, or Control+H | Buy a letter, in Anagrams | BUY |
+| F4, or Control+M | The last message again | |
+| F5, or Control+S | The score | SCORE |
+| F6, or Control+P | The display as Alpha, Bravo, Charlie | |
+| F7, or Control+N | A new scramble. After a round: the same letters or numbers again. | REFRESH |
+| F8, or Control+G | Give up, in Anagrams | GIVE-UP |
+| Up and Down Arrow | Your guesses in Concussion | |
+| Y and N | Accept a word that is not in the word list, or not | |
+
+A secret is not spoken or shown while you type it. Space reads it aloud, so
+let the other player cover their ears first. If your screen reader speaks
+every key, turn that off for a moment.
+
+The letters change every second, as on the original. If that is too fast for
+your speech, choose 2, 3 or 5 seconds under Game options. In Flash Word the
+letters also wait for four seconds whenever F2 reads them.
+
+## How to play the new puzzles
+
+1. Open New puzzles. Choose a puzzle, or Arcade mix, which has all four kinds.
 2. Press Enter when you are ready. The puzzle is told and shown.
 3. Type your answer. Each letter is spoken. Press Enter to hand it in.
 
-## Keys
+## Keys of the new puzzles
 
 | Key | What it does |
 |---|---|
@@ -55,7 +100,7 @@ Letters always type while a puzzle is open. They are never commands. The
 question keys change nothing and cost nothing. While an echo is told, they
 wait, so that they cannot cover it.
 
-## The four puzzles
+## The four new puzzles
 
 - **Letter ladder:** change one word into another. Each step changes one
   letter and makes a real word, such as cat, cot, dot, dog. Type an earlier
@@ -195,7 +240,9 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the eight games
+- `handheld.py`: their keys, words and use of sounds
+- `game.py`: the rules of the new puzzles, with no sound, picture or keys
 - `words.py`: reads the word lists, finds ladders and words
 - `assets/words/`: the word lists
 - `engine.py`: the steady clock under the rules
@@ -213,7 +260,7 @@ More to read: [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md),
 
 ## License and credits
 
-LED Word Arcade is open source under the [MIT License](LICENSE). It is by Ken
+Brain Baffler is open source under the [MIT License](LICENSE). It is by Ken
 Perry and builds on [LED Baseball](https://github.com/krperry/led-baseball)
 and [LED Football](https://github.com/krperry/mattal-football).
 
@@ -221,6 +268,6 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
+This is a fan-made game and is not connected with Mattel. It is new code that
+follows the original's manual. It contains no part of the original program or
 artwork.

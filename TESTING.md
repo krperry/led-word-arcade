@@ -5,6 +5,8 @@
     uv run pytest
 
 - `tests/test_game.py`: the rules, with no clock or device
+- `tests/test_classic.py`: the eight original games, with the examples of the
+  manual
 - `tests/test_app.py`: this game's keys, sounds and words, and a player who
   uses only the sounds
 - `tests/test_shell.py`: menus, settings, speech, stopping, high scores and

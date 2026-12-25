@@ -1,12 +1,16 @@
-"""LED Word Arcade, for blind and sighted players. Run: uv run main.py"""
+"""Brain Baffler, for blind and sighted players. Run: uv run main.py"""
 import datetime
 import string
 
 import pygame
 
+import classic
+import handheld
 import shell
 from game import (ECHO, LADDER, LEVELS, MISSES, MIX, NEXT, OVER, PLAY,
                   READY, SCRAMBLE, TARGET, TELL, Game, Rules)
+from handheld import (DIGITS, HOW_ORIGINALS, LETTERS, PLAYERS, SPEED,
+                      Handheld)
 from picture import Board
 from shell import ASSETS, LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 from words import Words
@@ -15,17 +19,13 @@ PHONETIC = dict(zip(string.ascii_uppercase, (
     "Alpha Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo "
     "Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor "
     "Whiskey X-ray Yankee Zulu").split()))
-LETTERS = {getattr(pygame, f"K_{char}"): char
-           for char in string.ascii_lowercase}
-DIGITS = {getattr(pygame, f"K_{place}{char}"): char
-          for char in string.digits for place in ("", "KP")
-          if hasattr(pygame, f"K_{place}{char}")}
 CONTROL = {pygame.K_r: pygame.K_F2, pygame.K_h: pygame.K_F3,
            pygame.K_m: pygame.K_F4, pygame.K_s: pygame.K_F5,
-           pygame.K_p: pygame.K_F6, pygame.K_g: pygame.K_F8}
+           pygame.K_p: pygame.K_F6, pygame.K_g: pygame.K_F8,
+           pygame.K_n: pygame.K_F7}
 
 HELP = [
-    "There are four kinds of puzzles. Type your answer and press Enter. "
+    "Besides the eight games there are four kinds of new puzzles. Type your answer and press Enter. "
     "Nothing hurries you, unless you turn on the timer.",
     "Letter ladder: change one word into another. Each step changes one "
     "letter, and must make a real word. From cat to dog you could go cat, "
@@ -62,6 +62,7 @@ GUIDE = [
     "add an S or an E.",
 ]
 
+HOW_NEW = "How to play the new puzzles"
 MIXED = "All four kinds of puzzles, in mixed order."
 
 
@@ -75,8 +76,8 @@ def phonetic(text):
 
 
 class App(Shell):
-    NAME = "LED Word Arcade"
-    VERSION = "1.0.1"                    # keep the same as pyproject.toml
+    NAME = "Brain Baffler"
+    VERSION = "1.1.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "echo": "Echo volume",
         "clock": "Clock volume", "arcade": "Answer volume",
@@ -88,6 +89,9 @@ class App(Shell):
         "Players": (("1", "2", "3", "4"), "1"),
         "Timer": (("off", "3 minutes", "5 minutes", "10 minutes"), "off"),
         "Echo uses": (("letters", "digits"), "letters"),
+        PLAYERS: (("2", "1"), "2"),
+        SPEED: (("1 second", "2 seconds", "3 seconds", "5 seconds"),
+                "1 second"),
         "Say each typed letter": (ON_OFF, "on"),
         "Spell with": (("letters", "alpha, bravo, charlie"), "letters"),
         "Typing volume": (VOLUMES, "60"),
@@ -95,23 +99,27 @@ class App(Shell):
         "Clock volume": (VOLUMES, "60"),
         "Answer volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Arcade mix", LADDER, SCRAMBLE, ECHO, TARGET,
-                      "Daily mix", "Round options", "Practice",
-                      "High scores", "Settings", "Help"],
+        "Main menu": [*classic.GAMES, "Game options", "New puzzles",
+                      "Settings", "Help"],
+        "Game options": [PLAYERS, SPEED],
+        "New puzzles": ["Arcade mix", LADDER, SCRAMBLE, ECHO, TARGET,
+                        "Daily mix", "Round options", "Practice",
+                        "High scores"],
         "Round options": ["Level", "Players", "Timer", "Echo uses"],
         "Practice": ["Practice ladders", "Practice scrambled clues",
                      "Practice the echo", "Practice target words", LEARN,
                      QUIZ, "Practice guide"],
         "Settings": ["Say each typed letter", "Spell with"],
-        "Help": [LEARN, "How to play", "Full help page", "About"],
+        "Help": [LEARN, HOW_ORIGINALS, HOW_NEW, "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this round again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": HELP, "Practice guide": GUIDE,
-        "About": [f"{NAME}, version {VERSION}. New word and memory puzzles "
-                  "in the style of the LED handhelds of the late 1970s. It "
-                  "is not a copy of any of them, and is not connected with "
-                  "their makers. The source code is at "
+        HOW_ORIGINALS: handheld.HELP,
+        HOW_NEW: HELP, "Practice guide": GUIDE,
+        "About": [f"{NAME}, version {VERSION}. The eight games of Mattel's "
+                  "Brain Baffler of 1979, made again from its manual, and "
+                  "new word and memory puzzles. It is fan-made and is not "
+                  "connected with Mattel. The source code is at "
                   "github.com/krperry/led-word-arcade.",
                   "The words that count come from the ENABLE word list, "
                   "which is in the public domain. The clues and puzzles were "
@@ -123,16 +131,19 @@ class App(Shell):
         "echo": "Longest echo: {}"}
     HINT = ("Type, then Enter   F2: puzzle   F3: hint   F5: score   "
             "F6: spell   F8: give up   F1: help")
-    game: Game | None
+    PUZZLE_HINT = HINT
+    game: Game | classic.Classic | None
+    original: Handheld | None = None     # set while one of those is played
 
     def __init__(self, **more):
         self.result = ""                 # joined to the next message
         self.record = ""
         self.look = 0                    # the word read by Up and Down
         self.restart = (Rules(), "", "")
-        self.words = Words(ASSETS / "words",
-                           (self.FOLDER or shell.DATA / self.NAME)
-                           / "words.txt")
+        # The game was called LED Word Arcade before. Its settings, scores and
+        # own words stay where they were.
+        self.FOLDER = self.FOLDER or shell.DATA / "LED Word Arcade"
+        self.words = Words(ASSETS / "words", self.FOLDER / "words.txt")
         super().__init__(panel=Board, **more)
 
     # ---- starting --------------------------------------------------------
@@ -168,9 +179,27 @@ class App(Shell):
             "Practice scrambled clues": practice(SCRAMBLE, "Practice."),
             "Practice the echo": practice(ECHO, "Practice."),
             "Practice target words": practice(TARGET, "Practice."),
-            "Start this round again": lambda: self.start(*self.restart)}
+            "Start this round again": self.start_again,
+            **{name: lambda name=name: self.start_original(name)
+               for name in classic.GAMES}}
+
+    def start_original(self, name):
+        """One of the eight games of 1979."""
+        self.original = Handheld(self, name)
+        self.game, self.HINT = self.original.game, Handheld.HINT
+        self.begin(self.original.opening())
+
+    def start_again(self):
+        if self.original:
+            self.start_original(self.original.name)
+        else:
+            self.start(*self.restart)
+
+    def phonetic(self, text):
+        return phonetic(text)
 
     def start(self, rules, words="", record="", seed=None):
+        self.original, self.HINT = None, self.PUZZLE_HINT
         self.restart = (rules, words, record, seed)
         self.record, self.result, self.look = record, "", 0
         self.game = Game(self.words, rules, self.rng.randrange(10 ** 9)
@@ -185,9 +214,14 @@ class App(Shell):
     def key(self, key):
         """Backspace takes a letter away here, but only while you type."""
         if (key == pygame.K_BACKSPACE and self.page == "game"
-                and self.deaf <= 0 and self.game.state == PLAY):
+                and self.deaf <= 0 and self.count_in <= 0
+                and (self.original.takes_backspace() if self.original
+                     else self.game.state == PLAY)):
             self.tip = ""
-            self.game.rub_out()
+            if self.original:
+                self.original.key(key)
+            else:
+                self.game.rub_out()
             self.show_events()
             return
         super().key(key)
@@ -196,6 +230,10 @@ class App(Shell):
         g = self.game
         if pygame.key.get_mods() & pygame.KMOD_CTRL:
             key = CONTROL.get(key, 0)
+        if self.original:
+            self.original.key(key)
+            self.show_events()
+            return
         ask = {pygame.K_F2: self.puzzle_text, pygame.K_F4: None,
                pygame.K_F5: self.score_text, pygame.K_F6: self.phonetic_text}
         if key in ask:
@@ -240,12 +278,19 @@ class App(Shell):
     # ---- time ------------------------------------------------------------
     def busy(self):
         g = self.game
+        if g is not None and self.original:
+            return self.original.busy()
         return g is not None and (g.state == TELL or (
             g.state == PLAY and g.rules.minutes > 0))
 
     def go_on(self):
         """Typing goes on at once. Only the echo needs a count-in."""
         super().go_on()
+        if isinstance(self.game, classic.FlashWord) and self.count_in > 0:
+            self.count_in = 0.0          # the letters wait while they are read
+            self.stop_sounds()
+            self.game.hold()
+            self.say(f"Go on. {self.go_on_text()}")
         if self.game.state == PLAY and self.count_in > 0:
             self.count_in = 0.0
             self.stop_sounds()
@@ -257,6 +302,10 @@ class App(Shell):
 
     # ---- what happened ---------------------------------------------------
     def show_events(self):
+        if self.original:
+            if self.game:
+                self.original.show_events()
+            return
         for kind, *details in self.game.take_events() if self.game else ():
             getattr(self, "on_" + kind.replace(" ", "_"))(*details)
 
@@ -508,20 +557,28 @@ class App(Shell):
 
     def go_on_text(self):
         g = self.game
+        if self.original:
+            return self.original.go_on_text()
         return self.puzzle_text() if g.state == PLAY else self.what_to_do()
 
     def score_line(self):
         g = self.game
+        if self.original:
+            return self.original.score_text()
         return f"{self.who()}Puzzle {g.number + 1} of {len(g.turns)}" + (
             f"   {g.player.combo} in a row" if g.player.combo > 1 else "")
 
     def prompt(self):
+        if self.original:
+            return self.original.prompt()
         return {READY: "Enter: start", PLAY: "Type, then press Enter",
                 TELL: "Listen and look", NEXT: "Enter: go on",
                 OVER: "Enter: menu"}[self.game.state]
 
     def what_to_do(self):
         g = self.game
+        if self.original:
+            return self.original.what_to_do()
         if g.state == PLAY:
             return {
                 LADDER: "Type a word that differs in one letter, and press "
@@ -545,6 +602,8 @@ class App(Shell):
                  for char in "BFHIKOQRX"]
         return items + [
             ("Your turn to repeat the echo", "echo", "your_turn", (), 0),
+            ("A letter or number changes", "arcade", "beep", (), 0),
+            ("The clock ticks: one more point", "clock", "tick", (), 0),
             ("A letter is typed", "keys", "key", (), 0),
             ("A letter is taken away", "keys", "rub", (), 0),
             ("Nothing happens with that key", "keys", "nothing", (), 0),
@@ -565,12 +624,17 @@ class App(Shell):
     # ---- picture ---------------------------------------------------------
     def board_view(self):
         g = self.game
+        if self.original:
+            return self.original.view()
         return (g.state, g.number, g.typed, g.shown, g.item,
                 tuple(g.puzzle.history), g.puzzle.hints, g.puzzle.wrong,
                 tuple(p.score for p in g.players), int(g.player.clock + 0.99))
 
     def draw_board(self, surface):
-        self.panel.draw(surface, self.game)
+        if self.original:
+            self.panel.original(surface, self.game, self.original.alone)
+        else:
+            self.panel.draw(surface, self.game)
 
 
 if __name__ == "__main__":

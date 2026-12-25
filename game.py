@@ -1,4 +1,4 @@
-"""Rules of LED Word Arcade. No sound, picture or keys here.
+"""Rules of Brain Baffler. No sound, picture or keys here.
 
 A round is a list of puzzles. Each puzzle takes guesses and says what they
 are worth. There are four kinds: ladder, scramble, echo and target.

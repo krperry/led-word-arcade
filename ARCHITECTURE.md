@@ -7,6 +7,8 @@ everything else.
 |---|---|---|
 | `engine.py` | equal steps of time, and the list of events | nothing else |
 | `game.py` | rules, times, chances | `engine.py` |
+| `classic.py` | rules of the eight original games | `engine.py` |
+| `handheld.py` | their keys, words and use of sounds | `classic.py`, `shell.py` |
 | `waves.py` | tools for making sounds | nothing else |
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
@@ -17,6 +19,16 @@ everything else.
 `engine.py`, `waves.py`, `panel.py` and `shell.py` are the same, apart from
 small fixes, in LED Basketball, LED Sub Chase, LED Tank Battle, LED Bowling,
 LED Auto Race and LED Golf. Each game has its own copy, so each stands alone.
+
+## The two kinds of games
+
+`App.original` is a `Handheld` while one of the eight original games is played,
+and None otherwise. The methods of `App` that depend on the game ask it first.
+The rest of this page is about the new puzzles, unless it says otherwise.
+
+Each original game is a class in `classic.py`. They share the same keys, so
+`Handheld` calls the same methods for all of them, and a game ignores the keys
+that it does not use.
 
 ## The game's state
 

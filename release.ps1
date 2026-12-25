@@ -34,5 +34,5 @@ Windows 10 or later, but no administrator password and no Python. The
 installer is not signed, so Windows may warn about it. If it does, choose More
 info, then Run anyway.
 "@ | Set-Content $notes
-gh release create $tag $installer --target $commit --title "LED Word Arcade $version" --notes-file $notes
+gh release create $tag $installer --target $commit --title "Brain Baffler $version" --notes-file $notes
 if ($LASTEXITCODE) { throw "GitHub did not accept the release" }

@@ -3,6 +3,18 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0, 25 December 2026
+
+- The game is now called Brain Baffler, after the handheld that it is based
+  on. Settings, high scores and your own words are kept.
+- All eight games of Mattel's Brain Baffler of 1979, with the rules and points
+  of its manual: Anagrams, Build-A-Word, Flash Word, Third Degree Flash Word,
+  Copy That, Go Hang, Concussion 1 and Concussion 2
+- One or two players. With one, the computer thinks of the words.
+- The puzzles of the first version are under New puzzles.
+- The letter ladder now starts at the top left and ends at the bottom right.
+- A new opening announcement
+
 ## 1.0.1, 24 December 2026
 
 - Arcade mix and Daily mix now bring their puzzles in mixed order, and tell

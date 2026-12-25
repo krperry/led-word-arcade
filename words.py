@@ -1,4 +1,4 @@
-"""The word lists of LED Word Arcade, and what can be done with them.
+"""The word lists of Brain Baffler, and what can be done with them.
 
 accepted.txt has every word that counts. The others hold the common words
 that puzzles are made of. Players may add their own; see README.md.
