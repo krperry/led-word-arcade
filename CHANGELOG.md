@@ -3,6 +3,14 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0, 25 December 2026
+
+- The menu is simpler. Play leads to the eight games of the original. What is
+  different is a choice in Options: the seconds between letters, one player,
+  and the newer puzzles.
+- Practice for the newer puzzles is in Options too, and the sound lessons and
+  the sound quiz are in Help.
+
 ## 1.1.0, 25 December 2026
 
 - The game is now called Brain Baffler, after the handheld that it is based

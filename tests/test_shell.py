@@ -156,7 +156,7 @@ def test_skipping_the_announcement_leads_to_the_menu(opening, key, wait):
     assert opening.NAME in opening.spoken[0]
     assert opening.page_items()[0] in opening.spoken[0]
     opening.key(pygame.K_RETURN)             # the next press chooses
-    assert opening.page == "game"
+    assert opening.page == main.GAMES
 
 
 def test_the_announcement_plays_once_then_the_menu_speaks(opening):
@@ -316,7 +316,7 @@ def test_a_click_during_the_announcement_chooses(opening):
     area = opening.picture_area()
     opening.click((area.x + 300 * area.w // WIDTH,
                    area.y + 175 * area.h // HEIGHT))
-    assert not opening.welcoming and opening.page == "game"
+    assert not opening.welcoming and opening.page == main.GAMES
 
 
 def test_the_mouse_can_choose_a_line(app):

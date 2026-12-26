@@ -291,3 +291,15 @@ def test_a_finished_puzzle_takes_no_letters(app):
     assert app.game.state == NEXT
     write(app, "abc", enter=False)
     assert app.game.typed == "" and app.game.state != PLAY
+
+
+def test_play_leads_to_the_original_unless_a_new_kind_is_chosen(app):
+    assert app.chosen[main.KIND] == main.ORIGINAL
+    app.actions()["Play"]()
+    assert app.page == main.GAMES and not app.game
+    for kind in list(main.App.KINDS)[1:]:
+        app.chosen[main.KIND] = kind
+        app.actions()["Play"]()
+        assert app.page == "game" and not app.original, kind
+        app.draw()
+        app.leave_game()

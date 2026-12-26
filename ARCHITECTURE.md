@@ -22,9 +22,10 @@ LED Auto Race and LED Golf. Each game has its own copy, so each stands alone.
 
 ## The two kinds of games
 
-`App.original` is a `Handheld` while one of the eight original games is played,
-and None otherwise. The methods of `App` that depend on the game ask it first.
-The rest of this page is about the new puzzles, unless it says otherwise.
+`App.original` is a `Handheld` while one of the eight original games is
+played, and None otherwise. The methods of `App` that depend on the game ask
+it first. The rest of this page is about the new puzzles, unless it says
+otherwise.
 
 Each original game is a class in `classic.py`. They share the same keys, so
 `Handheld` calls the same methods for all of them, and a game ignores the keys

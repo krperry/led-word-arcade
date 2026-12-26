@@ -217,7 +217,7 @@ class Handheld:
             g.wait += 4.0
             return f"{g.name}. {text}"
         alone = ("" if self.alone or g.state != SECRET else
-                 " To play alone, choose one player in the Game options.")
+                 " To play alone, choose one player in Options.")
         return f"{g.name}. {self.round_text()}{alone}"
 
     def go_on_text(self) -> str:

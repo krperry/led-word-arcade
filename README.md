@@ -25,13 +25,13 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## The eight games
 
-They are in the main menu. One player is on the left and one is on the right.
-To play alone, choose one player under Game options. The computer then thinks
+Choose Play, and then a game. One player is on the left and one is on the
+right. To play alone, choose one player in Options. The computer then thinks
 of the words and numbers.
 
 | Game | What you do | Points |
@@ -69,12 +69,13 @@ let the other player cover their ears first. If your screen reader speaks
 every key, turn that off for a moment.
 
 The letters change every second, as on the original. If that is too fast for
-your speech, choose 2, 3 or 5 seconds under Game options. In Flash Word the
+your speech, choose 2, 3 or 5 seconds in Options. In Flash Word the
 letters also wait for four seconds whenever F2 reads them.
 
 ## How to play the new puzzles
 
-1. Open New puzzles. Choose a puzzle, or Arcade mix, which has all four kinds.
+1. In Options, choose a puzzle under Kind of game, or arcade mix, which has
+   all four kinds. Then choose Play.
 2. Press Enter when you are ready. The puzzle is told and shown.
 3. Type your answer. Each letter is spoken. Press Enter to hand it in.
 
@@ -122,7 +123,7 @@ A solved puzzle is always worth at least 1 point. If you solve two or more in
 a row without a hint or a wrong answer, you make a combo: 2 more points, then
 4, up to 10.
 
-## Kinds of rounds
+## The new kinds of rounds
 
 - **Arcade mix:** a ladder, three scrambles, an echo and target words, in a
   new order each time. It never starts with the ladder. High scores are kept
@@ -131,8 +132,8 @@ a row without a hint or a wrong answer, you make a combo: 2 more points, then
   words.
 - **Daily mix:** chosen by the date on this computer. It is the same for
   everyone with the same options and the same word lists. It needs no network.
-- **Round options:** the level, one to four players, the timer, and letters or
-  digits for the echo.
+- **Options of the new puzzles:** the level, one to four players, the timer,
+  and letters or digits for the echo.
 - **Practice:** easy puzzles of one kind, never timed.
 
 | Level | Ladder | Scramble | Echo starts with | Target words |

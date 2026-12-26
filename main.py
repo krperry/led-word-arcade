@@ -25,7 +25,8 @@ CONTROL = {pygame.K_r: pygame.K_F2, pygame.K_h: pygame.K_F3,
            pygame.K_n: pygame.K_F7}
 
 HELP = [
-    "Besides the eight games there are four kinds of new puzzles. Type your answer and press Enter. "
+    "Besides the eight games there are four kinds of new puzzles. Choose one "
+    "in Options, under Kind of game. Type your answer and press Enter. "
     "Nothing hurries you, unless you turn on the timer.",
     "Letter ladder: change one word into another. Each step changes one "
     "letter, and must make a real word. From cat to dog you could go cat, "
@@ -75,16 +76,27 @@ def phonetic(text):
     return ", ".join(PHONETIC.get(char, char) for char in text.upper())
 
 
+GAMES = "The eight games"
+KIND, ORIGINAL = "Kind of game", "the original"
+MORE = "Options of the new puzzles"
+DRILLS = "Practice for the new puzzles"
+
+
 class App(Shell):
     NAME = "Brain Baffler"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "echo": "Echo volume",
         "clock": "Clock volume", "arcade": "Answer volume",
         "bonus": "Answer volume"}
     VOLUME_LINES = ("Typing volume", "Echo volume", "Clock volume",
                     "Answer volume")
+    KINDS = {ORIGINAL: "", "new, arcade mix": "Arcade mix",
+             "new, word ladder": LADDER, "new, scrambled clues": SCRAMBLE,
+             "new, echo": ECHO, "new, target words": TARGET,
+             "new, daily mix": "Daily mix"}
     OPTIONS = {
+        KIND: (tuple(KINDS), ORIGINAL),
         "Level": (tuple(LEVELS), "standard"),
         "Players": (("1", "2", "3", "4"), "1"),
         "Timer": (("off", "3 minutes", "5 minutes", "10 minutes"), "off"),
@@ -99,18 +111,16 @@ class App(Shell):
         "Clock volume": (VOLUMES, "60"),
         "Answer volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": [*classic.GAMES, "Game options", "New puzzles",
-                      "Settings", "Help"],
-        "Game options": [PLAYERS, SPEED],
-        "New puzzles": ["Arcade mix", LADDER, SCRAMBLE, ECHO, TARGET,
-                        "Daily mix", "Round options", "Practice",
-                        "High scores"],
-        "Round options": ["Level", "Players", "Timer", "Echo uses"],
-        "Practice": ["Practice ladders", "Practice scrambled clues",
-                     "Practice the echo", "Practice target words", LEARN,
-                     QUIZ, "Practice guide"],
+        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
+        GAMES: [*classic.GAMES],
+        "Options": [KIND, PLAYERS, SPEED, MORE, DRILLS],
+        MORE: ["Level", "Players", "Timer", "Echo uses"],
+        DRILLS: ["Practice ladders", "Practice scrambled clues",
+                 "Practice the echo", "Practice target words",
+                 "Practice guide"],
         "Settings": ["Say each typed letter", "Spell with"],
-        "Help": [LEARN, HOW_ORIGINALS, HOW_NEW, "Full help page", "About"],
+        "Help": [LEARN, QUIZ, HOW_ORIGINALS, HOW_NEW, "Full help page",
+                 "About"],
         "Game menu": ["Go on with the game", "Start this round again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
@@ -165,6 +175,7 @@ class App(Shell):
         alone = mix.players == 1 and not mix.minutes
         today = datetime.date.today()
         return {
+            "Play": self.play_chosen,
             "Arcade mix": lambda: self.start(
                 mix, f"Arcade mix. {MIXED} ",
                 f"mix {mix.level}" if alone else ""),
@@ -182,6 +193,14 @@ class App(Shell):
             "Start this round again": self.start_again,
             **{name: lambda name=name: self.start_original(name)
                for name in classic.GAMES}}
+
+    def play_chosen(self):
+        """One of the eight games, unless another kind is chosen."""
+        kind = self.chosen[KIND]
+        if kind == ORIGINAL:
+            self.open_page(GAMES)
+        else:
+            self.actions()[self.KINDS[kind]]()
 
     def start_original(self, name):
         """One of the eight games of 1979."""
