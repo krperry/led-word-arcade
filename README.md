@@ -85,6 +85,12 @@ The letters change every second, as on the original. If that is too fast for
 your speech, choose 2, 3 or 5 seconds in Options. In Flash Word the
 letters also wait for four seconds whenever F2 reads them.
 
+## Options of the original games
+
+- **Players in the eight games:** 2 or 1. At first 2.
+- **Letters change every:** 1 second; 2 seconds; 3 seconds; 5 seconds. At
+  first 1 second.
+
 ## How to play the extended games
 
 1. Set Game type to extended. Choose a puzzle under Extended game, or Arcade
@@ -145,9 +151,6 @@ a row without a hint or a wrong answer, you make a combo: 2 more points, then
   words.
 - **Daily mix:** chosen by the date on this computer. It is the same for
   everyone with the same options and the same word lists. It needs no network.
-- **Options:** the level, one to four players, the timer, and letters or
-  digits for the echo.
-- **Practice**, in Options: easy puzzles of one kind, never timed.
 
 | Level | Ladder | Scramble | Echo starts with | Target words |
 |---|---|---|---|---|
@@ -157,6 +160,17 @@ a row without a hint or a wrong answer, you make a combo: 2 more points, then
 
 With more players, everyone gets a puzzle of a kind before the next kind
 comes. The puzzles are different, so listening to the others does not help.
+
+## Options of the extended games
+
+All the extended games use these. In Practice only Echo uses counts.
+
+- **Level:** easy; standard; hard. At first standard.
+- **Players:** 1, 2, 3 or 4. At first 1.
+- **Timer:** off; 3 minutes; 5 minutes; 10 minutes. At first off.
+- **Echo uses:** letters; digits. At first letters.
+- **Practice:** Practice ladders; Practice scrambled clues; Practice the echo;
+  Practice target words; Practice guide.
 
 ## The timer
 
