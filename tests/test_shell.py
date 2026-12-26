@@ -10,6 +10,7 @@ from helpers import ROOT, heard, make_app, run_for
 import main
 import shell
 import waves
+from gamemenu import TYPE
 from panel import HEIGHT, WIDTH
 
 
@@ -39,7 +40,10 @@ def pages_of(app):
             if (line in app.pages or line in app.TEXTS or line in app.options
                     or line in (shell.LEARN, shell.QUIZ, "High scores")):
                 yield from visit(line)
-    yield from visit("Main menu")
+    for kind in main.App.GAMES:          # each has its own games and options
+        app.set_option(TYPE, kind)
+        seen -= {"Main menu", "Options"}
+        yield from visit("Main menu")
     yield from visit("Game menu")
 
 
@@ -53,16 +57,15 @@ def test_every_menu_line_leads_somewhere(app):
 
 
 def test_every_option_can_be_reached_and_every_page_drawn(app):
-    pages = list(pages_of(app))
-    lines = {line for page in pages for line in app.pages.get(page, [])}
-    assert set(app.options) <= lines
-    app.try_out()
-    for page in pages:
+    lines = set()
+    for page in pages_of(app):
+        lines.update(app.pages.get(page, []))
         app.page, app.choice = page, 0
         if page == shell.QUIZ:
             app.new_question()
         assert app.page_items()
         app.draw()
+    assert set(app.options) <= lines
 
 
 def test_help_fits_the_screen(app):
@@ -156,7 +159,7 @@ def test_skipping_the_announcement_leads_to_the_menu(opening, key, wait):
     assert opening.NAME in opening.spoken[0]
     assert opening.page_items()[0] in opening.spoken[0]
     opening.key(pygame.K_RETURN)             # the next press chooses
-    assert opening.page == main.GAMES
+    assert opening.page == "game" and opening.original
 
 
 def test_the_announcement_plays_once_then_the_menu_speaks(opening):
@@ -316,7 +319,7 @@ def test_a_click_during_the_announcement_chooses(opening):
     area = opening.picture_area()
     opening.click((area.x + 300 * area.w // WIDTH,
                    area.y + 175 * area.h // HEIGHT))
-    assert not opening.welcoming and opening.page == main.GAMES
+    assert not opening.welcoming and opening.page == "game"
 
 
 def test_the_mouse_can_choose_a_line(app):

@@ -6,9 +6,9 @@ games, with the rules and points of its manual. You can play it entirely by
 ear. Sighted players get big letters made of lights. Both play the same games
 by the same rules.
 
-It also has new puzzles that the original did not have. Before version 1.1.0
-this game was called LED Word Arcade and had only those. The repository still
-has that name.
+It also has extended games: new puzzles that the original did not have. Before
+version 1.1.0 this game was called LED Word Arcade and had only those. The
+repository still has that name.
 
 ## Start
 
@@ -28,11 +28,24 @@ Windows speech if there is none.
 New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
-## The eight games
+## Choose a game
 
-Choose Play, and then a game. One player is on the left and one is on the
-right. To play alone, choose one player in Options. The computer then thinks
-of the words and numbers.
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game type** is original or extended. Original has the eight games of
+   1979. Extended has the new puzzles.
+3. **Original game** or **Extended game** chooses one of the games of that
+   type.
+4. **Options** has the options of that type.
+5. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
+## The eight original games
+
+One player is on the left and one is on the right. To play alone, choose one
+player in Options. The computer then thinks of the words and numbers.
 
 | Game | What you do | Points |
 |---|---|---|
@@ -72,14 +85,14 @@ The letters change every second, as on the original. If that is too fast for
 your speech, choose 2, 3 or 5 seconds in Options. In Flash Word the
 letters also wait for four seconds whenever F2 reads them.
 
-## How to play the new puzzles
+## How to play the extended games
 
-1. In Options, choose a puzzle under Kind of game, or arcade mix, which has
-   all four kinds. Then choose Play.
+1. Set Game type to extended. Choose a puzzle under Extended game, or Arcade
+   mix, which has all four kinds. Then choose Play.
 2. Press Enter when you are ready. The puzzle is told and shown.
 3. Type your answer. Each letter is spoken. Press Enter to hand it in.
 
-## Keys of the new puzzles
+## Keys of the extended games
 
 | Key | What it does |
 |---|---|
@@ -101,7 +114,7 @@ Letters always type while a puzzle is open. They are never commands. The
 question keys change nothing and cost nothing. While an echo is told, they
 wait, so that they cannot cover it.
 
-## The four new puzzles
+## The four extended puzzles
 
 - **Letter ladder:** change one word into another. Each step changes one
   letter and makes a real word, such as cat, cot, dot, dog. Type an earlier
@@ -123,7 +136,7 @@ A solved puzzle is always worth at least 1 point. If you solve two or more in
 a row without a hint or a wrong answer, you make a combo: 2 more points, then
 4, up to 10.
 
-## The new kinds of rounds
+## The rounds of the extended games
 
 - **Arcade mix:** a ladder, three scrambles, an echo and target words, in a
   new order each time. It never starts with the ladder. High scores are kept
@@ -132,9 +145,9 @@ a row without a hint or a wrong answer, you make a combo: 2 more points, then
   words.
 - **Daily mix:** chosen by the date on this computer. It is the same for
   everyone with the same options and the same word lists. It needs no network.
-- **Options of the new puzzles:** the level, one to four players, the timer,
-  and letters or digits for the echo.
-- **Practice:** easy puzzles of one kind, never timed.
+- **Options:** the level, one to four players, the timer, and letters or
+  digits for the echo.
+- **Practice**, in Options: easy puzzles of one kind, never timed.
 
 | Level | Ladder | Scramble | Echo starts with | Target words |
 |---|---|---|---|---|
@@ -243,10 +256,11 @@ line](https://cli.github.com/).
 
 - `classic.py`: the rules of the eight games
 - `handheld.py`: their keys, words and use of sounds
-- `game.py`: the rules of the new puzzles, with no sound, picture or keys
+- `game.py`: the rules of the extended games, with no sound, picture or keys
 - `words.py`: reads the word lists, finds ladders and words
 - `assets/words/`: the word lists
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

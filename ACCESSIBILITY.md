@@ -13,12 +13,13 @@ other, and playing by ear is not an easier game.
   Third Degree Flash Word only the three new letters are told, from left to
   right. F2 reads all eight, and they wait for that.
 - In Concussion you need no paper. Up and Down Arrow read your guesses.
-- To learn alone, choose one player in Options and start with Go Hang.
+- To learn alone, choose one player in Options and Go Hang under Original
+  game. Then choose Play.
 
-## The first ten minutes with the new puzzles
+## The first ten minutes with the extended games
 
-1. In Options, open Practice for the new puzzles, then Practice scrambled
-   clues.
+1. Set Game type to extended. In Options, open Practice, then Practice
+   scrambled clues.
 2. Press Enter. You hear a clue and the letters. Press F2 as often as you
    like.
 3. Press F6 if a letter was not clear.

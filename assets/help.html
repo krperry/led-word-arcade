@@ -23,11 +23,12 @@ li { margin: .4rem 0; }
 <h2 id="contents">On this page</h2>
 <ul>
 <li><a href="#start">Start</a></li>
-<li><a href="#the-eight-games">The eight games</a></li>
-<li><a href="#how-to-play-the-new-puzzles">How to play the new puzzles</a></li>
-<li><a href="#keys-of-the-new-puzzles">Keys of the new puzzles</a></li>
-<li><a href="#the-four-new-puzzles">The four new puzzles</a></li>
-<li><a href="#the-new-kinds-of-rounds">The new kinds of rounds</a></li>
+<li><a href="#choose-a-game">Choose a game</a></li>
+<li><a href="#the-eight-original-games">The eight original games</a></li>
+<li><a href="#how-to-play-the-extended-games">How to play the extended games</a></li>
+<li><a href="#keys-of-the-extended-games">Keys of the extended games</a></li>
+<li><a href="#the-four-extended-puzzles">The four extended puzzles</a></li>
+<li><a href="#the-rounds-of-the-extended-games">The rounds of the extended games</a></li>
 <li><a href="#the-timer">The timer</a></li>
 <li><a href="#words-that-count">Words that count</a></li>
 <li><a href="#your-own-words">Your own words</a></li>
@@ -37,15 +38,23 @@ li { margin: .4rem 0; }
 </ul>
 </nav>
 <p>An accessible Python version of the Brain Baffler, the word and number handheld that Mattel Electronics sold in 1979. It has the original's eight games, with the rules and points of its manual. You can play it entirely by ear. Sighted players get big letters made of lights. Both play the same games by the same rules.</p>
-<p>It also has new puzzles that the original did not have. Before version 1.1.0 this game was called LED Word Arcade and had only those. The repository still has that name.</p>
+<p>It also has extended games: new puzzles that the original did not have. Before version 1.1.0 this game was called LED Word Arcade and had only those. The repository still has that name.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-word-arcade/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
 <p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
-<h2 id="the-eight-games">The eight games</h2>
-<p>Choose Play, and then a game. One player is on the left and one is on the right. To play alone, choose one player in Options. The computer then thinks of the words and numbers.</p>
+<h2 id="choose-a-game">Choose a game</h2>
+<p>The main menu has these lines, in this order:</p>
+<ol><li><strong>Play</strong> starts the chosen game at once.</li>
+<li><strong>Game type</strong> is original or extended. Original has the eight games of 1979. Extended has the new puzzles.</li>
+<li><strong>Original game</strong> or <strong>Extended game</strong> chooses one of the games of that type.</li>
+<li><strong>Options</strong> has the options of that type.</li>
+<li><strong>High scores</strong>, <strong>Settings</strong> and <strong>Help</strong> come last.</li></ol>
+<p>The game remembers what you chose, also the next time you start it.</p>
+<h2 id="the-eight-original-games">The eight original games</h2>
+<p>One player is on the left and one is on the right. To play alone, choose one player in Options. The computer then thinks of the words and numbers.</p>
 <table><thead><tr><th scope="col">Game</th><th scope="col">What you do</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Anagrams</th><td>One player enters a word of up to 8 letters. The other unscrambles it.</td><td>Each second 1, new scramble 5, buy a letter 25, give up 100. The lowest score wins.</td></tr>
 <tr><th scope="row">Build-A-Word</th><td>Take the letter that shows, and build a word one letter at a time.</td><td>A letter 1. A finished word 10 for each added letter. A challenge that is won 30.</td></tr>
 <tr><th scope="row">Flash Word</th><td>Find a word in eight letters. One of them changes each second. A star is any letter.</td><td>1 for each letter of the word</td></tr>
@@ -71,11 +80,11 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Y and N</th><td>Accept a word that is not in the word list, or not</td><td></td></tr></tbody></table>
 <p>A secret is not spoken or shown while you type it. Space reads it aloud, so let the other player cover their ears first. If your screen reader speaks every key, turn that off for a moment.</p>
 <p>The letters change every second, as on the original. If that is too fast for your speech, choose 2, 3 or 5 seconds in Options. In Flash Word the letters also wait for four seconds whenever F2 reads them.</p>
-<h2 id="how-to-play-the-new-puzzles">How to play the new puzzles</h2>
-<ol><li>In Options, choose a puzzle under Kind of game, or arcade mix, which has all four kinds. Then choose Play.</li>
+<h2 id="how-to-play-the-extended-games">How to play the extended games</h2>
+<ol><li>Set Game type to extended. Choose a puzzle under Extended game, or Arcade mix, which has all four kinds. Then choose Play.</li>
 <li>Press Enter when you are ready. The puzzle is told and shown.</li>
 <li>Type your answer. Each letter is spoken. Press Enter to hand it in.</li></ol>
-<h2 id="keys-of-the-new-puzzles">Keys of the new puzzles</h2>
+<h2 id="keys-of-the-extended-games">Keys of the extended games</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Letters, or digits in some echoes</th><td>Type your answer</td></tr>
 <tr><th scope="row">Enter</th><td>Hand in your answer. Before and after a puzzle: go on.</td></tr>
 <tr><th scope="row">Backspace</th><td>Take the last letter away</td></tr>
@@ -90,18 +99,18 @@ li { margin: .4rem 0; }
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr>
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr></tbody></table>
 <p>Letters always type while a puzzle is open. They are never commands. The question keys change nothing and cost nothing. While an echo is told, they wait, so that they cannot cover it.</p>
-<h2 id="the-four-new-puzzles">The four new puzzles</h2>
+<h2 id="the-four-extended-puzzles">The four extended puzzles</h2>
 <ul><li><strong>Letter ladder:</strong> change one word into another. Each step changes one letter and makes a real word, such as cat, cot, dot, dog. Type an earlier word of your ladder to climb back to it. A solved ladder is worth 10 points, and 5 more for the shortest way. Each hint takes away 3.</li>
 <li><strong>Scrambled clue:</strong> you get mixed letters and a clue, such as "An animal". Another real word made of all the letters counts too. It is worth 10 points, less 1 for each wrong answer and 3 for each hint.</li>
 <li><strong>Echo memory:</strong> letters or digits light up, sound and are spoken, one after the other. Type them in the same order. Each time you are right you get a point for each item, and one more is added. Three misses end it. A row of 15 solves it. A hint tells the row again and costs 2 points.</li>
 <li><strong>Target words:</strong> find words in seven letters. The first letter, the one in the box, must be in every word, and each letter counts once. A word is worth its length less 2, and 5 more if it uses all seven. Finding enough words gives 5 more points. A hint costs 2 points.</li></ul>
 <p>A solved puzzle is always worth at least 1 point. If you solve two or more in a row without a hint or a wrong answer, you make a combo: 2 more points, then 4, up to 10.</p>
-<h2 id="the-new-kinds-of-rounds">The new kinds of rounds</h2>
+<h2 id="the-rounds-of-the-extended-games">The rounds of the extended games</h2>
 <ul><li><strong>Arcade mix:</strong> a ladder, three scrambles, an echo and target words, in a new order each time. It never starts with the ladder. High scores are kept for one player without the timer.</li>
 <li><strong>One kind:</strong> three ladders, six scrambles, one echo, or one set of target words.</li>
 <li><strong>Daily mix:</strong> chosen by the date on this computer. It is the same for everyone with the same options and the same word lists. It needs no network.</li>
-<li><strong>Options of the new puzzles:</strong> the level, one to four players, the timer, and letters or digits for the echo.</li>
-<li><strong>Practice:</strong> easy puzzles of one kind, never timed.</li></ul>
+<li><strong>Options:</strong> the level, one to four players, the timer, and letters or digits for the echo.</li>
+<li><strong>Practice</strong>, in Options: easy puzzles of one kind, never timed.</li></ul>
 <table><thead><tr><th scope="col">Level</th><th scope="col">Ladder</th><th scope="col">Scramble</th><th scope="col">Echo starts with</th><th scope="col">Target words</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>3 letters, 2 or 3 steps</td><td>4 or 5 letters</td><td>3</td><td>5 words</td></tr>
 <tr><th scope="row">Standard</th><td>4 letters, 3 or 4 steps</td><td>5 to 7 letters</td><td>4</td><td>8 words</td></tr>
 <tr><th scope="row">Hard</th><td>4 letters, 5 to 7 steps</td><td>6 to 8 letters</td><td>5, and faster</td><td>10 words of 4 letters or more</td></tr></tbody></table>
@@ -138,9 +147,9 @@ A city: Boston Tucson Denver</code></pre>
 <li>F2 reads the display and F6 reads it as Alpha, Bravo, Charlie.</li>
 <li>In Flash Word a change is told as the place and the new letter: "3, T". In Third Degree Flash Word only the three new letters are told, from left to right. F2 reads all eight, and they wait for that.</li>
 <li>In Concussion you need no paper. Up and Down Arrow read your guesses.</li>
-<li>To learn alone, choose one player in Options and start with Go Hang.</li></ul>
-<h3 id="the-first-ten-minutes-with-the-new-puzzles">The first ten minutes with the new puzzles</h3>
-<ol><li>In Options, open Practice for the new puzzles, then Practice scrambled clues.</li>
+<li>To learn alone, choose one player in Options and Go Hang under Original game. Then choose Play.</li></ul>
+<h3 id="the-first-ten-minutes-with-the-extended-games">The first ten minutes with the extended games</h3>
+<ol><li>Set Game type to extended. In Options, open Practice, then Practice scrambled clues.</li>
 <li>Press Enter. You hear a clue and the letters. Press F2 as often as you like.</li>
 <li>Press F6 if a letter was not clear.</li>
 <li>Type a word and press Enter. If it is wrong, just type another.</li>

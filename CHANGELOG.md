@@ -3,6 +3,14 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.3.0, 25 December 2026
+
+- Play starts the chosen game at once.
+- The main menu now has Game type, which is original or extended. The line
+  after it chooses a game of that type, and Options has only the options of
+  that type. Each type remembers its own game.
+- The new puzzles are now called the extended games.
+
 ## 1.2.0, 25 December 2026
 
 - The menu is simpler. Play leads to the eight games of the original. What is

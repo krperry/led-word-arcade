@@ -13,6 +13,7 @@ everything else.
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
 | `picture.py` | this game's field | `game.py`, `panel.py` |
+| `gamemenu.py` | the main menu: games and options by type | nothing else |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 
@@ -24,7 +25,7 @@ LED Auto Race and LED Golf. Each game has its own copy, so each stands alone.
 
 `App.original` is a `Handheld` while one of the eight original games is
 played, and None otherwise. The methods of `App` that depend on the game ask
-it first. The rest of this page is about the new puzzles, unless it says
+it first. The rest of this page is about the extended games, unless it says
 otherwise.
 
 Each original game is a class in `classic.py`. They share the same keys, so
@@ -120,7 +121,9 @@ held keys are let go. Going on counts in for just over a second.
 ## Settings and high scores
 
 `PAGES` lists the menu pages and `OPTIONS` lists every choice with its values
-and default. Settings and high scores are two JSON files. They are written to
+and default. `GAMES` and `GAME_OPTIONS` are
+listed by game type, and `gamemenu.py` puts those of the chosen type in the
+menus. Settings and high scores are two JSON files. They are written to
 a new file which then replaces the old one. Values that make no sense are
 ignored when they are read.
 
