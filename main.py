@@ -80,11 +80,12 @@ def phonetic(text):
 
 class App(GameMenu, Shell):
     NAME = "Brain Baffler"
-    VERSION = "1.3.0"                    # keep the same as pyproject.toml
+    VERSION = "1.4.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "echo": "Echo volume",
         "clock": "Clock volume", "arcade": "Answer volume",
         "bonus": "Answer volume"}
+    ALWAYS = ("arcade", "bonus")         # the game sounds
     VOLUME_LINES = ("Typing volume", "Echo volume", "Clock volume",
                     "Answer volume")
     GAMES = {
