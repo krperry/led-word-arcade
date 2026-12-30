@@ -199,6 +199,68 @@ Put a clue and a colon before them, and they also come up in Scrambled clue:
 
 Words may have 3 to 12 letters. A line that starts with # is skipped.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, left and right, while you type | Choose a character to type. A types it. |
+| Directional pad or left stick, left | The left player's key. |
+| Directional pad or left stick, right | The right player's key. |
+| Directional pad or left stick, up and down | Your guesses in Concussion. |
+| A | Type the letter that you chose. If you chose none: go on. In a vote: accept the word. |
+| B | Take the last letter away. In a vote: do not accept the word. |
+| X | Stop, in Build-A-Word. While you type: read what is there. |
+| Y | Buy a letter, in Anagrams. |
+| Left bumper | The left player's key. |
+| Right bumper | The right player's key. |
+| Left trigger | Read the display. |
+| Right trigger | Store a secret, start, or go on. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: The score; The display as Alpha, Bravo, Charlie; A new scramble. After a round: the same letters or numbers again; Give up, in Anagrams. |
+
+### The extended games
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, left and right, while you type | Choose a character to type. A types it. Type your answer. |
+| Directional pad or left stick, up and down | Go through the words that you have found. |
+| A | Type the letter that you chose. If you chose none: go on. In a vote: accept the word. |
+| B | Take the last letter away. In a vote: do not accept the word. |
+| X | Read what you have typed. |
+| Y | A hint, which costs points. |
+| Left bumper | Repeat the puzzle. |
+| Right bumper | Score, combo and time. |
+| Left trigger | The letters as Alpha, Bravo, Charlie. |
+| Right trigger | Hand in your answer. Before and after a puzzle: go on. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Give up this puzzle and hear the answer. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in
@@ -277,6 +339,8 @@ line](https://cli.github.com/).
 - `assets/words/`: the word lists
 - `engine.py`: the steady clock under the rules
 - `gamemenu.py`: the main menu, with the games and their options
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic
