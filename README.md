@@ -69,7 +69,7 @@ A game goes on until you leave it, or until somebody has 999 points.
 | Backspace | Take a letter back. In Build-A-Word: another first letter. | CLEAR |
 | F2 | Read the display | |
 | F3, or Control+H | Buy a letter, in Anagrams | BUY |
-| F4, or Control+M | The last message again | |
+| F4, Control+M, or Grave (`), the key above Tab | The last message again | |
 | F5, or Control+S | The score | SCORE |
 | F6, or Control+P | The display as Alpha, Bravo, Charlie | |
 | F7, or Control+N | A new scramble. After a round: the same letters or numbers again. | REFRESH |
@@ -109,7 +109,7 @@ letters also wait for four seconds whenever F2 reads them.
 | Up and Down Arrow | Go through the words that you have found |
 | F2, or Control+R | Repeat the puzzle |
 | F3, or Control+H | A hint, which costs points |
-| F4, or Control+M | The last message again |
+| F4, Control+M, or Grave (`), the key above Tab | The last message again |
 | F5, or Control+S | Score, combo and time |
 | F6, or Control+P | The letters as Alpha, Bravo, Charlie |
 | F8, or Control+G | Give up this puzzle and hear the answer |

@@ -43,10 +43,10 @@ HELP = [
     "in the box, must be in every word. Each letter counts once.",
     "Backspace takes the last letter away. Space reads what you have typed. "
     "Up and Down Arrow read what you have found so far.",
-    "F2 repeats the puzzle. F3 gives a hint, which costs points. F4 says the "
-    "last message again. F5 tells the score and the time. F6 spells the "
-    "letters as Alpha, Bravo, Charlie. F8 gives up a puzzle and tells the "
-    "answer.",
+    "F2 repeats the puzzle. F3 gives a hint, which costs points. F4, or "
+    "Grave, the key above Tab, says the last message again. F5 tells the "
+    "score and the time. F6 spells the letters as Alpha, Bravo, Charlie. F8 "
+    "gives up a puzzle and tells the answer.",
     "Without F keys, hold Control and press R for repeat, H for hint, M for "
     "message, S for score, P for phonetic, or G to give up.",
     "A puzzle is worth more without hints. Two or more solved in a row, with "
@@ -80,7 +80,7 @@ def phonetic(text):
 
 class App(GameMenu, Shell):
     NAME = "Brain Baffler"
-    VERSION = "1.6.0"                    # keep the same as pyproject.toml
+    VERSION = "1.7.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "keys": "Typing volume", "echo": "Echo volume",
         "clock": "Clock volume", "arcade": "Answer volume",
@@ -231,6 +231,8 @@ class App(GameMenu, Shell):
                 self.game.rub_out()
             self.show_events()
             return
+        if key == pygame.K_BACKQUOTE and self.page == "game":
+            key = pygame.K_F4            # in the game it knows when to wait
         super().key(key)
 
     def game_key(self, key):
